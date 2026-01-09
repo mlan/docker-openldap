@@ -171,6 +171,10 @@ auth-show_conf:
 	docker compose exec auth ldapsearch -QLLLb cn=config olcDatabase={-1}frontend
 	docker compose exec auth ldapsearch -QLLLb cn=config olcDatabase={1}mdb
 
+auth-show_mods:
+	docker compose exec auth ldapsearch -QLLLb cn=config objectClass=olcModuleList '*'
+	docker compose exec auth ldapsearch -QLLLb cn=config objectClass=olcOverlayConfig '*'
+
 auth-show_data:
 	docker compose exec auth ldapsearch -QLLL
 
@@ -182,6 +186,9 @@ auth-show_cat1:
 
 auth-show_debug:
 	docker compose exec auth slapd -d ?
+
+auth-search_deref:
+	docker compose exec auth ldapsearch -E 'deref=member:uid' -QLLLb "$(AD_BASE)" "(objectClass=$(AD_USR_OBJ))" member uid
 
 auth-who_all: $(addprefix auth-who_, ldapi ldap ldaps starttls)
 

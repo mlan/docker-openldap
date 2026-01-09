@@ -1,3 +1,11 @@
+# 2.1.8
+
+- [build](Makefile) Fixed target `clean`.
+- [openldap](src/openldap/config/slapd.ldif) Now load and instantiate the overlay deref.
+- [openldap](src/openldap/config/slapd.ldif) Now load the schema openldap.
+- [demo](demo/Makefile) Added target `auth-show_mods`.
+- [demo](demo/Makefile) Added target `auth-search_deref`.
+
 # 2.1.7
 
 - [build](Makefile) Now use alpine:3.23 (openldap 2.6.10).

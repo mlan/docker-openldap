@@ -40,7 +40,7 @@ prune:
 	docker image prune -f
 
 clean:
-	docker images --all --filter reference=$(BLD_REPO) --format '{{.ID}}'| uniq | xargs docker rmi
+	docker images --all --filter reference=$(BLD_REPO) --format '{{.Repository}}:{{.Tag}}' | uniq | xargs docker rmi || true
 
 $(TST_TGTE):
 	${MAKE} $(TST_ENV) $@

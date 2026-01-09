@@ -19,6 +19,7 @@ olcModulepath: /usr/lib/openldap
 olcModuleLoad: back_mdb
 olcModuleLoad: memberof
 olcModuleLoad: refint
+olcModuleLoad: deref
 
 #
 # Load schema
@@ -32,6 +33,7 @@ include: file:///etc/openldap/schema/core.ldif
 include: file:///etc/openldap/schema/cosine.ldif
 include: file:///etc/openldap/schema/inetorgperson.ldif
 include: file:///etc/openldap/schema/nis.ldif
+include: file:///etc/openldap/schema/openldap.ldif
 
 #
 # Frontend database
@@ -127,4 +129,7 @@ olcRefintAttribute: member
 olcRefintAttribute: manager
 olcRefintAttribute: owner
 
-
+# backend deref overlay
+dn: olcOverlay={2}deref,olcDatabase={1}mdb,cn=config
+objectClass: olcOverlayConfig
+olcOverlay: {2}deref

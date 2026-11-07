@@ -1,3 +1,7 @@
+# 2.1.9
+
+- [build](Makefile) Now use alpine:3.24 (openldap 2.6.15).
+
 # 2.1.8
 
 - [build](Makefile) Fixed target `clean`.

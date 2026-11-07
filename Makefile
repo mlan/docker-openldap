@@ -5,7 +5,7 @@
 
 -include    *.mk
 
-BLD_ARG  ?= --build-arg DIST=alpine --build-arg REL=3.23
+BLD_ARG  ?= --build-arg DIST=alpine --build-arg REL=3.24
 BLD_REPO ?= mlan/openldap
 BLD_VER  ?= latest
 BLD_KIT  ?= DOCKER_BUILDKIT=1
